@@ -48,6 +48,11 @@ h1{font:400 clamp(30px,5vw,44px)/1.05 var(--display);margin:0;letter-spacing:-.0
 .toolbar{display:flex;align-items:center;gap:10px 16px;margin-bottom:10px}
 .search input{width:100%;font:inherit;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--faint)}
+/* A clear (×) button inside the search box while it has text, in place of the browser's own, which phones don't show. */
+.search input{padding-right:40px}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.search .clear-q{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:none;color:var(--faint);font-size:20px;line-height:1;cursor:pointer}
+.search .clear-q:hover{color:var(--ink);background:var(--sunk)}
 input:focus-visible,button:focus-visible,tr:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}

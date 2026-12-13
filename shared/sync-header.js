@@ -91,3 +91,22 @@ async function syncNow() {
 
 return countEl;
 };
+
+// The search box's clear (×) button, shown while it has text (phone browsers don't show their own). Clearing sends an
+// input event, so the page's search handler runs as if the text had been deleted.
+(() => {
+  const q = document.getElementById('q');
+  if (!q || !q.closest('.search')) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'clear-q';
+  btn.setAttribute('aria-label', 'Clear search');
+  btn.title = 'Clear search';
+  btn.textContent = '×';
+  const sync = () => { btn.hidden = !q.value; };
+  btn.addEventListener('click', () => { q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); q.focus(); });
+  q.addEventListener('input', sync);
+  window.addEventListener('pageshow', sync);  // the browser may refill the box on going back
+  q.closest('.search').append(btn);
+  sync();
+})();
